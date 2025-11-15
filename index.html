@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" <meta name="viewport" content="width=device-width,
+        initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+
+    <title> BASBOS
+    </title>
+    <title>بحبك</title>
+</head>
+
+<body>
+
+    
+    <a href="#" class="neon-btn" onclick="explode(this)"> START </a>
+    <script>
+function explode(btn) {
+    btn.style.pointerEvents = "none"; // يمنع الضغط مرة تانية
+
+    // إنشاء جزيئات الانفجار
+    for (let i = 0; i < 35; i++) {
+        let p = document.createElement("span");
+        p.className = "particle";
+
+        // توزيع اتجاهات عشوائية
+        let x = (Math.random() - 0.5) * 200;
+        let y = (Math.random() - 0.5) * 200;
+
+        p.style.setProperty('--x', x + "px");
+        p.style.setProperty('--y', y + "px");
+
+        btn.appendChild(p);
+    }
+
+    // تحريك الزر نفسه شمال ويختفي
+    btn.classList.add("disappear");
+
+    // بعد الأنيميشن: إزالة الزرار + إظهار الـ gallery
+    setTimeout(() => { 
+        btn.remove(); 
+        document.querySelector(".gallery-container").style.display = "block"; 
+    }, 1200);
+}
+</script>
+<div class="gallery-container" style="display:none;">
+  <h2>بسبوستي</h2>
+  <div class="thumbs">
+    <img src="re.jpg" onclick="openImage(0)">
+    <img src="re.jpg" onclick="openImage(1)">
+    <img src="re.jpg" onclick="openImage(2)">
+    <img src="re.jpg" onclick="openImage(3)">
+  </div>
+
+  <div class="viewer" style="display:none;">
+    <img id="big-img" src="">
+    <p id="img-text"></p>
+    <button class="next-btn" onclick="nextImage()">NEXT</button>
+    <button class="msg-btn" onclick="showMessage()" style="display:none;">MESSAGE</button>
+  </div><div class="gallery-container" style="display:none;">
+  <div class="date-header">
+    DATE
+    <div class="arrow-up arrow-0"></div>
+    <div class="arrow-up arrow-1"></div>
+    <div class="arrow-up arrow-2"></div>
+    <div class="arrow-up arrow-3"></div>
+  </div>
+
+  <div class="thumbs">
+    <div class="thumb-frame"><img src="re.jpg" onclick="openImage(0)"></div>
+    <div class="thumb-frame"><img src="re.jpg" onclick="openImage(1)"></div>
+    <div class="thumb-frame"><img src="re.jpg" onclick="openImage(2)"></div>
+    <div class="thumb-frame"><img src="re.jpg" onclick="openImage(3)"></div>
+  </div>
+
+  <div class="viewer" style="display:none;">
+    <div class="viewer-frame">
+      <img id="big-img" src="">
+      <p id="img-text"></p>
+      <button class="next-btn" onclick="nextImage()">NEXT</button>
+      <button class="msg-btn" onclick="showMessage()" style="display:none;">MESSAGE</button>
+    </div>
+  </div>
+</div>
+
+<div class="msg-screen" style="display:none;">
+  <p id="final-message"></p>
+</div>
+
+<style>
+.gallery-container {
+  text-align:center;
+  margin-top:50px;
+  color:#0ff;
+  font-family: sans-serif;
+}
+.date-header {
+  font-size:32px;
+  position:relative;
+  margin-bottom:20px;
+}
+.arrow-up {
+  width:0; height:0;
+  border-left:10px solid transparent;
+  border-right:10px solid transparent;
+  border-bottom:20px solid #0ff;
+  position:absolute;
+  top:35px;
+}
+.arrow-0 { left:calc(20% - 10px); }
+.arrow-1 { left:calc(40% - 10px); }
+.arrow-2 { left:calc(60% - 10px); }
+.arrow-3 { left:calc(80% - 10px); }
+
+.thumbs {
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-bottom:20px;
+}
+.thumb-frame {
+  border:2px solid #0ff;
+  border-radius:12px;
+  padding:5px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.thumb-frame img {
+  width: 40pxpx ;
+  height:80px;
+  object-fit:cover;
+  border-radius:8px;
+  cursor:pointer;
+  transition: transform 0.3s;
+}
+.thumb-frame:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow:0 0 15px #0ff;
+}
+
+.viewer {
+  display:none;
+  margin-top:20px;
+}
+.viewer-frame {
+  display:inline-block;
+  border:3px solid #0ff;
+  border-radius:15px;
+  padding:10px;
+  box-shadow:0 0 20px #0ff;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.viewer-frame img {
+  width:60%;
+  max-width: 40pxpx;
+  border-radius:15px;
+  transition: transform 0.5s;
+}
+.viewer-frame img:hover {
+  transform: scale(1.05);
+}
+.viewer p {
+  margin-top:10px;
+  font-size:18px;
+}
+.next-btn, .msg-btn {
+  margin-top:10px;
+  padding:10px 20px;
+  font-size:18px;
+  cursor:pointer;
+  border:2px solid #0ff;
+  border-radius:8px;
+  background:transparent;
+  color:#0ff;
+}
+.msg-screen {
+  display:none;
+  font-size:24px;
+  margin-top:50px;
+}
+</style>
+
+<script>
+const images=["img1.jpg","img2.jpg","img3.jpg","img4.jpg"];
+const descriptions=[
+  "الوصف الأول للصورة",
+  "الوصف الثاني للصورة",
+  "الوصف الثالث للصورة",
+  "الوصف الرابع للصورة"
+];
+let currentIndex=0;
+
+function openImage(index){
+  currentIndex=index;
+  document.querySelector(".viewer").style.display="block";
+  document.getElementById("big-img").src=images[index];
+  document.getElementById("img-text").innerText=descriptions[index];
+  if(index===images.length-1){
+    document.querySelector(".next-btn").style.display="none";
+    document.querySelector(".msg-btn").style.display="inline-block";
+  } else {
+    document.querySelector(".next-btn").style.display="inline-block";
+    document.querySelector(".msg-btn").style.display="none";
+  }
+}
+
+function nextImage(){
+  if(currentIndex<images.length-1) openImage(currentIndex+1);
+}
+
+function showMessage(){
+  document.querySelector(".gallery-container").style.display="none";
+  document.querySelector(".msg-screen").style.display="block";
+  document.getElementById("final-message").innerText="هنا الرسالة اللي انت هتكتبها ♥";
+}
+</script>
+
+</div>
+
+<div class="msg-screen" style="display:none;">
+  <p id="final-message"></p>
+</div>
+
+    <div class="background"></div>
+    <h1> To my sweetie Bosbos</h1>
+    <div class="content">
+        <script src="script.js"></script>
+        <script>
+            const background = document.querySelector('.background');
+            const numStars = 100; // عدد النجوم
+
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+
+                // حجم عشوائي
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+
+                // موقع عشوائي
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.left = `${Math.random() * 100}vw`;
+
+                // سرعة عشوائية
+                const speed = Math.random() * 5 + 2; // بالثواني
+
+                // تحريك النجوم من اليمين للشمال
+                star.animate(
+                    [
+                        { transform: `translateX(0)` },
+                        { transform: `translateX(-120vw)` }
+                    ],
+                    {
+                        duration: speed * 1000,
+                        iterations: Infinity,
+                        direction: "alternate",
+                        easing: "linear"
+                    }
+                );
+
+                background.appendChild(star);
+            }
+        </script>
+
+
+
+    </div>
+    
+</div>
+
+
+</body>
+
+
+
+
+
+
+
+
+
+
+<div class="player-bar">
+    <div class="song-info">
+        <span class="song-title">Khalik_Maaaya</span>
+        <span class="artist-name">Amr diab</span>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn skip-back">⏮</button>
+        <button class="control-btn play-pause">▶</button>
+        <button class="control-btn skip-forward">⏭</button>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        <div class="time-info">
+            <span id="current-time">0:00</span> / <span id="duration">0:00</span>
+        </div>
+    </div>
+</div>
+
+<audio id="audio" src="10.Khalik_Maaaya.mp3"></audio>
+
+<style>
+.player-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #1a1a1a;
+    color: white;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.song-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.song-title {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.artist-name {
+    font-size: 12px;
+    color: #b3b3b3;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    margin: 0 20px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.progress-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 25%;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #535353;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background-color: #1DB954;
+    transition: width 0.1s linear;
+}
+
+.time-info {
+    font-size: 12px;
+    color: #b3b3b3;
+    margin-top: 4px;
+}
+</style>
+
+<script>
+const audio = document.getElementById('audio');
+const playPauseBtn = document.querySelector('.play-pause');
+const skipBackBtn = document.querySelector('.skip-back');
+const skipForwardBtn = document.querySelector('.skip-forward');
+const progress = document.querySelector('.progress');
+const progressBar = document.querySelector('.progress-bar');
+const currentTimeEl = document.getElementById('current-time');
+const durationEl = document.getElementById('duration');
+
+// زر التشغيل/الإيقاف
+playPauseBtn.addEventListener('click', () => {
+    if(audio.paused){
+        audio.play();
+        playPauseBtn.textContent = '⏸';
+    } else {
+        audio.pause();
+        playPauseBtn.textContent = '▶';
+    }
+});
+
+// زر skip-back يرجع للأول
+skipBackBtn.addEventListener('click', () => {
+    audio.currentTime = 0;
+});
+
+// زر skip-forward ينهي الأغنية (يمكن تعديله لاحقًا)
+skipForwardBtn.addEventListener('click', () => {
+    audio.currentTime = audio.duration;
+});
+
+// تحديث شريط التقدم ووقت الأغنية أثناء التشغيل
+audio.addEventListener('timeupdate', () => {
+    const percent = (audio.currentTime / audio.duration) * 100;
+    progress.style.width = percent + '%';
+
+    let currentMinutes = Math.floor(audio.currentTime / 60);
+    let currentSeconds = Math.floor(audio.currentTime % 60);
+    if(currentSeconds < 10) currentSeconds = '0' + currentSeconds;
+    currentTimeEl.textContent = `${currentMinutes}:${currentSeconds}`;
+
+    if(audio.duration){
+        let durationMinutes = Math.floor(audio.duration / 60);
+        let durationSeconds = Math.floor(audio.duration % 60);
+        if(durationSeconds < 10) durationSeconds = '0' + durationSeconds;
+        durationEl.textContent = `${durationMinutes}:${durationSeconds}`;
+    }
+});
+
+// التحكم في مكان الأغنية بالنقر على شريط التقدم
+progressBar.addEventListener('click', (e) => {
+    const totalWidth = progressBar.clientWidth;
+    const clickX = e.offsetX;
+    audio.currentTime = (clickX / totalWidth) * audio.duration;
+});
+
+// سحب مؤشر الشريط لتغيير مكان الأغنية
+let isDragging = false;
+progressBar.addEventListener('mousedown', () => isDragging = true);
+document.addEventListener('mouseup', () => isDragging = false);
+
+progressBar.addEventListener('mousemove', (e) => {
+    if(isDragging){
+        const totalWidth = progressBar.clientWidth;
+        const clickX = e.offsetX;
+        audio.currentTime = (clickX / totalWidth) * audio.duration;
+    }
+});
+</script>
+
+</script>
+
+
+
+</style>
+
+
+</html>
